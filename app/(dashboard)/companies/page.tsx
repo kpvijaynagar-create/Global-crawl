@@ -55,7 +55,7 @@ export default function CompaniesPage() {
       setWatchlist(prev => { const s = new Set(prev); s.delete(slug); return s })
     } else {
       await supabase.from('watchlists').insert({ user_id: user.id, company_slug: slug })
-      setWatchlist(prev => new Set([...prev, slug]))
+      setWatchlist(prev => new Set(Array.from(prev).concat(slug)))
     }
   }
 
