@@ -1,0 +1,51 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #0a0e1a;
+  --surface: #111827;
+  --surface-2: #1a2235;
+  --border: #1e2d45;
+  --text: #e2e8f0;
+  --text-muted: #64748b;
+  --accent: #3b82f6;
+  --accent-glow: rgba(59,130,246,0.15);
+  --critical: #ef4444;
+  --high: #f97316;
+  --medium: #eab308;
+  --watch: #64748b;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+/* Tier badge colors */
+.tier-CRITICAL { background: rgba(239,68,68,0.15); color: #ef4444; border-color: rgba(239,68,68,0.3); }
+.tier-HIGH     { background: rgba(249,115,22,0.15); color: #f97316; border-color: rgba(249,115,22,0.3); }
+.tier-MEDIUM   { background: rgba(234,179,8,0.15);  color: #eab308; border-color: rgba(234,179,8,0.3); }
+.tier-WATCH    { background: rgba(100,116,139,0.15); color: #94a3b8; border-color: rgba(100,116,139,0.3); }
+
+/* Score bar */
+.score-bar-fill-CRITICAL { background: linear-gradient(90deg, #ef4444, #f97316); }
+.score-bar-fill-HIGH     { background: linear-gradient(90deg, #f97316, #eab308); }
+.score-bar-fill-MEDIUM   { background: linear-gradient(90deg, #eab308, #84cc16); }
+.score-bar-fill-WATCH    { background: #334155; }
+
+/* Pulse animation for live signals */
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+.live-dot { animation: pulse-dot 2s ease-in-out infinite; }

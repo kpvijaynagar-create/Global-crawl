@@ -1,0 +1,26 @@
+# env files — never commit these
+.env
+.env.local
+.env.crawler
+.env.production
+
+# deps
+node_modules/
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# build
+.next/
+out/
+dist/
+
+# logs
+*.log
+logs/
+
+# misc
+.DS_Store
+*.pem
