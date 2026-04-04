@@ -59,6 +59,8 @@ class GeminiPool:
             try:
                 genai.configure(api_key=key)
                 model = genai.GenerativeModel(self.model_name)
+                # Free tier: 15 RPM across all keys — enforce 5s minimum gap
+                time.sleep(5)
                 response = model.generate_content(prompt)
                 return response.text
             except Exception as e:
