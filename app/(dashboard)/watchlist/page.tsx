@@ -76,7 +76,7 @@ export default function WatchlistPage() {
             </div>
             <button onClick={markAllRead} className="text-xs" style={{ color: 'var(--accent)' }}>Mark all read</button>
           </div>
-          <div className="divide-y max-h-48 overflow-y-auto" style={{ divideColor: 'rgba(59,130,246,0.1)' }}>
+          <div className="divide-y divide-blue-500/10 max-h-48 overflow-y-auto">
             {alerts.map(a => (
               <div key={a.id} className="px-5 py-3">
                 <div className="text-sm text-white">{a.message}</div>

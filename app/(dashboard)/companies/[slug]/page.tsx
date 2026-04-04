@@ -143,7 +143,7 @@ export default function CompanyDetailPage() {
             <span className="text-sm font-medium text-white">Confirmed Leases</span>
             <span className="text-xs px-2 py-0.5 rounded-full" style={{ background: 'rgba(34,197,94,0.1)', color: '#22c55e' }}>IGR Verified</span>
           </div>
-          <div className="divide-y" style={{ divideColor: 'var(--border)' }}>
+          <div className="divide-y divide-white/10">
             {leases.map(lr => (
               <div key={lr.id} className="px-5 py-4 grid grid-cols-5 gap-4">
                 <div>

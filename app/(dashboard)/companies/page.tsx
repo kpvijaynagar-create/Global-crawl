@@ -117,7 +117,7 @@ export default function CompaniesPage() {
               ))}
             </tr>
           </thead>
-          <tbody className="divide-y" style={{ divideColor: 'var(--border)' }}>
+          <tbody className="divide-y divide-white/10">
             {loading ? (
               Array.from({ length: 10 }).map((_, i) => (
                 <tr key={i} style={{ background: 'var(--surface)' }}>

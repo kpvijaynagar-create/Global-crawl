@@ -163,7 +163,7 @@ export default function HeatmapPage() {
           <div className="px-5 py-4 border-b" style={{ borderColor: 'var(--border)' }}>
             <span className="text-sm font-medium text-white">Companies targeting {selected}</span>
           </div>
-          <div className="divide-y" style={{ divideColor: 'var(--border)' }}>
+          <div className="divide-y divide-white/10">
             {companies.map(co => (
               <Link key={co.slug} href={`/companies/${co.slug}`} className="flex items-center gap-4 px-5 py-3 hover:bg-white/5 transition-colors">
                 <div className="flex-1 text-sm font-medium text-white">{co.name}</div>

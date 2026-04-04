@@ -91,7 +91,7 @@ export default function DashboardPage() {
             <span className="text-sm font-medium text-white">Top Demand Companies</span>
             <Link href="/companies" className="text-xs" style={{ color: 'var(--accent)' }}>View all →</Link>
           </div>
-          <div className="divide-y" style={{ divideColor: 'var(--border)' }}>
+          <div className="divide-y divide-white/10">
             {loading ? (
               Array.from({ length: 8 }).map((_, i) => (
                 <div key={i} className="px-5 py-3 animate-pulse flex items-center gap-4">
@@ -123,7 +123,7 @@ export default function DashboardPage() {
               <span className="w-2 h-2 rounded-full bg-green-400 live-dot" />
               <span className="text-sm font-medium text-white">Live Signals</span>
             </div>
-            <div className="divide-y max-h-64 overflow-y-auto" style={{ divideColor: 'var(--border)' }}>
+            <div className="divide-y divide-white/10 max-h-64 overflow-y-auto">
               {recentSignals.slice(0, 10).map((sig: any) => (
                 <div key={sig.id} className="px-4 py-2.5">
                   <div className="flex items-start gap-2">

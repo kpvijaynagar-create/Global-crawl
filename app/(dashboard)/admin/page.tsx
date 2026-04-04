@@ -138,7 +138,7 @@ export default function AdminPage() {
             No pending signals — all clear
           </div>
         ) : (
-          <div className="divide-y" style={{ divideColor: 'var(--border)' }}>
+          <div className="divide-y divide-white/10">
             {pendingSignals.map(sig => (
               <div key={sig.id} className="px-5 py-4 flex items-start gap-4">
                 <div className="flex-1">
@@ -180,7 +180,7 @@ export default function AdminPage() {
               ))}
             </tr>
           </thead>
-          <tbody className="divide-y" style={{ divideColor: 'var(--border)' }}>
+          <tbody className="divide-y divide-white/10">
             {companies.map(co => (
               <tr key={co.slug} className="hover:bg-white/5 transition-colors">
                 <td className="px-4 py-3 text-sm text-white">{co.name}</td>

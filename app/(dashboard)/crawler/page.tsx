@@ -124,7 +124,7 @@ export default function CrawlerPage() {
               ))}
             </tr>
           </thead>
-          <tbody className="divide-y" style={{ divideColor: 'var(--border)' }}>
+          <tbody className="divide-y divide-white/10">
             {loading ? (
               Array.from({ length: 8 }).map((_, i) => (
                 <tr key={i}>
