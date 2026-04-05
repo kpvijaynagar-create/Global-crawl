@@ -22,7 +22,7 @@ from .sources.linkedin_jobs import scan_hiring_signals
 from .sources.naukri_scraper import scan_naukri_signals
 from .sources.mca_scraper import fetch_new_incorporations
 from .sources.igr_scraper import scrape_igr_leases
-from .llm.enricher import enrich_article
+from .llm.groq_enricher import enrich_article
 from .scoring.engine import score_company, estimate_sqft
 from .db.supabase_client import (
     get_company_by_name, upsert_company, insert_signal,
