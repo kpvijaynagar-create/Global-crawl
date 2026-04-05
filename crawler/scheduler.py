@@ -45,9 +45,16 @@ logger.info("NAT Signal Crawler scheduler started")
 logger.info("RSS: every 15min | LinkedIn/Naukri: every 2h | MCA: every 6h | IGR: every 4h")
 
 # Run all immediately on startup
-safe_run("rss_feeds", run_rss)
-rescore_all()
+try:
+    safe_run("rss_feeds", run_rss)
+    rescore_all()
+except Exception as e:
+    logger.error(f"Startup run failed: {e}")
 
+logger.info("Entering scheduler loop — running forever")
 while True:
-    schedule.run_pending()
+    try:
+        schedule.run_pending()
+    except Exception as e:
+        logger.error(f"Scheduler loop error: {e}")
     time.sleep(30)
