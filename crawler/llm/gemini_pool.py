@@ -47,32 +47,32 @@ class GeminiPool:
                 return idx, self.keys[idx]
         return None  # all keys in backoff
 
-    def generate(self, prompt: str, retries: int = 3) -> Optional[str]:
+    def generate(self, prompt: str, retries: int = 2) -> Optional[str]:
+        # Free tier: 15 RPM total across all keys.
+        # 15s sleep = max 4 calls/min = safe margin.
+        time.sleep(15)
+
         for attempt in range(retries):
             result = self._next_available_key()
             if result is None:
-                wait = 60
-                logger.warning(f"All Gemini keys in backoff. Waiting {wait}s...")
-                time.sleep(wait)
-                continue
+                logger.warning("All Gemini keys in backoff. Skipping article.")
+                return None
             idx, key = result
             try:
                 genai.configure(api_key=key)
                 model = genai.GenerativeModel(self.model_name)
-                # Free tier: 15 RPM across all keys — enforce 5s minimum gap
-                time.sleep(5)
                 response = model.generate_content(prompt)
                 return response.text
             except Exception as e:
                 err = str(e)
                 if "429" in err or "quota" in err.lower() or "rate" in err.lower():
-                    backoff_secs = 60 * (attempt + 1)
+                    backoff_secs = 120 * (attempt + 1)
                     logger.warning(f"Key {idx} rate limited. Backing off {backoff_secs}s")
                     self.backoff[idx] = time.time() + backoff_secs
+                    time.sleep(20)
                 else:
                     logger.error(f"Gemini key {idx} error: {err}")
-                    if attempt == retries - 1:
-                        raise
+                    return None
         return None
 
 # Singleton

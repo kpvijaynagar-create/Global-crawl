@@ -103,7 +103,7 @@ def process_raw_signal(raw: dict, source_name: str) -> int:
     return 1 if inserted else 0
 
 
-def run_rss(limit: int = 500) -> tuple[int, int]:
+def run_rss(limit: int = 20) -> tuple[int, int]:
     fetched, created = 0, 0
     for article in fetch_articles():
         fetched += 1
