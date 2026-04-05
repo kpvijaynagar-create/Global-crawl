@@ -63,7 +63,7 @@ def enrich_article(article_text: str, source_name: str = "") -> Optional[dict]:
     try:
         client = get_client()
         response = client.chat.completions.create(
-            model="llama-3.1-70b-versatile",
+            model="llama-3.3-70b-versatile",
             messages=[
                 {"role": "user", "content": EXTRACTION_PROMPT + article_text[:3000]}
             ],
