@@ -20,4 +20,6 @@ COPY crawler/ ./crawler/
 # No PORT needed — this is a worker process, not a web server
 ENV PYTHONUNBUFFERED=1
 
+EXPOSE 8080
+
 CMD ["python", "-m", "crawler.scheduler"]
