@@ -12,6 +12,9 @@ import schedule
 import time
 import logging
 import sys
+import threading
+import os
+from http.server import HTTPServer, BaseHTTPRequestHandler
 from dotenv import load_dotenv
 
 load_dotenv()
@@ -52,6 +55,20 @@ except Exception as e:
     logger.error(f"Startup run failed: {e}")
 
 logger.info("Entering scheduler loop — running forever")
+
+# Railway requires an open port — run a minimal health server in background
+class HealthHandler(BaseHTTPRequestHandler):
+    def do_GET(self):
+        self.send_response(200)
+        self.end_headers()
+        self.wfile.write(b"NAT Crawler running")
+    def log_message(self, *args): pass  # silence access logs
+
+port = int(os.environ.get("PORT", 8080))
+server = HTTPServer(("0.0.0.0", port), HealthHandler)
+threading.Thread(target=server.serve_forever, daemon=True).start()
+logger.info(f"Health server listening on port {port}")
+
 while True:
     try:
         schedule.run_pending()
