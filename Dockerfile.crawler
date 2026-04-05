@@ -17,4 +17,7 @@ RUN playwright install-deps chromium
 
 COPY crawler/ ./crawler/
 
+# No PORT needed — this is a worker process, not a web server
+ENV PYTHONUNBUFFERED=1
+
 CMD ["python", "-m", "crawler.scheduler"]
